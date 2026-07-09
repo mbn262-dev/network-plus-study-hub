@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network+ N10-009 Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2332;
+    --border: #2a2f42;
+    --accent: #4f8ef7;
+    --accent2: #7c5cbf;
+    --green: #22c97a;
+    --amber: #f5a623;
+    --red: #e84545;
+    --teal: #1fc8b4;
+    --text: #e8eaf0;
+    --muted: #7b82a0;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --display: 'Space Grotesk', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+
+  /* SIDEBAR NAV */
+  .layout { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 260px; min-width: 260px; background: var(--surface);
+    border-right: 1px solid var(--border); position: sticky; top: 0;
+    height: 100vh; overflow-y: auto; padding: 0; display: flex; flex-direction: column;
+  }
+  .sidebar-logo {
+    padding: 20px 20px 16px; border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo .badge {
+    display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 500;
+    background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+  }
+  .sidebar-logo h2 { font-family: var(--display); font-size: 16px; color: var(--text); font-weight: 700; }
+  .sidebar-logo p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .nav-section { padding: 12px 12px 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 8px 16px;
+    cursor: pointer; font-size: 13px; color: var(--muted); border-left: 3px solid transparent;
+    transition: all 0.15s; text-decoration: none;
+  }
+  .nav-item:hover { color: var(--text); background: var(--surface2); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(79,142,247,0.08); font-weight: 500; }
+  .nav-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+  .nav-item.active .nav-dot { background: var(--accent); }
+  .nav-pct { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .sidebar-bottom { margin-top: auto; padding: 16px; border-top: 1px solid var(--border); }
+  .exam-info { background: var(--bg); border-radius: 8px; padding: 12px; }
+  .exam-info p { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .exam-stat { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+  .exam-stat span:last-child { font-family: var(--mono); color: var(--accent); }
+
+  /* MAIN CONTENT */
+  .main { flex: 1; overflow-y: auto; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0f1117 0%, #151a2a 50%, #0f1521 100%);
+    border-bottom: 1px solid var(--border); padding: 48px 48px 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+  }
+  .hero-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 12px; }
+  .hero h1 { font-family: var(--display); font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 14px; color: var(--muted); max-width: 560px; margin-bottom: 24px; }
+  .hero-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .val { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--accent); }
+  .hero-stat .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .hero-divider { width: 1px; background: var(--border); align-self: stretch; }
+
+  /* SECTIONS */
+  .page-section { display: none; padding: 40px 48px; }
+  .page-section.active { display: block; }
+  .section-header { margin-bottom: 32px; }
+  .section-eyebrow { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 6px; text-transform: uppercase; }
+  .section-header h2 { font-family: var(--display); font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .section-header p { font-size: 13px; color: var(--muted); }
+
+  /* CARDS */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  .card-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .card-icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .card-icon.blue { background: rgba(79,142,247,0.15); }
+  .card-icon.green { background: rgba(34,201,122,0.15); }
+  .card-icon.amber { background: rgba(245,166,35,0.15); }
+  .card-icon.teal { background: rgba(31,200,180,0.15); }
+  .card-icon.purple { background: rgba(124,92,191,0.15); }
+  .card-icon.red { background: rgba(232,69,69,0.15); }
+  .card-title { font-family: var(--display); font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+  .card-sub { font-size: 12px; color: var(--muted); }
+  .card p { font-size: 13px; color: #b0b8d0; line-height: 1.7; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--text); font-weight: 500; }
+
+  /* TAGS */
+  .tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 4px; margin-right: 6px; margin-top: 4px; letter-spacing: 0.03em; }
+  .tag-blue { background: rgba(79,142,247,0.15); color: #7db3f8; }
+  .tag-green { background: rgba(34,201,122,0.15); color: #4dd898; }
+  .tag-amber { background: rgba(245,166,35,0.15); color: #f7ba58; }
+  .tag-red { background: rgba(232,69,69,0.15); color: #f07070; }
+  .tag-teal { background: rgba(31,200,180,0.15); color: #4dd8cc; }
+  .tag-purple { background: rgba(124,92,191,0.15); color: #a882e8; }
+
+  /* VIDEO LINKS */
+  .video-link {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+    text-decoration: none; color: var(--text); font-size: 13px; margin-bottom: 8px;
+    transition: all 0.15s;
+  }
+  .video-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(79,142,247,0.05); }
+  .video-badge { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 3px; flex-shrink: 0; }
+  .vb-pc { background: rgba(232,69,69,0.2); color: #f07070; }
+  .vb-hs { background: rgba(124,92,191,0.2); color: #a882e8; }
+  .video-duration { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); flex-shrink: 0; }
+
+  /* OSI DIAGRAM */
+  .osi-grid { display: grid; gap: 4px; }
+  .osi-row {
+    display: grid; grid-template-columns: 36px 180px 1fr; align-items: center;
+    gap: 12px; padding: 10px 16px; border-radius: 8px; border: 1px solid transparent;
+  }
+  .osi-num { font-family: var(--mono); font-size: 11px; font-weight: 600; text-align: center; }
+  .osi-name { font-size: 13px; font-weight: 500; }
+  .osi-detail { font-size: 12px; color: var(--muted); }
+  .osi-row.l7 { background: rgba(79,142,247,0.1); border-color: rgba(79,142,247,0.2); }
+  .osi-row.l6 { background: rgba(79,142,247,0.08); border-color: rgba(79,142,247,0.15); }
+  .osi-row.l5 { background: rgba(124,92,191,0.1); border-color: rgba(124,92,191,0.2); }
+  .osi-row.l4 { background: rgba(31,200,180,0.1); border-color: rgba(31,200,180,0.2); }
+  .osi-row.l3 { background: rgba(34,201,122,0.1); border-color: rgba(34,201,122,0.2); }
+  .osi-row.l2 { background: rgba(245,166,35,0.1); border-color: rgba(245,166,35,0.2); }
+  .osi-row.l1 { background: rgba(232,69,69,0.1); border-color: rgba(232,69,69,0.2); }
+
+  /* PORTS TABLE */
+  .ports-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .port-card {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+  }
+  .port-num { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--accent); min-width: 48px; }
+  .port-info .proto { font-size: 13px; font-weight: 500; }
+  .port-info .type { font-size: 11px; color: var(--muted); }
+
+  /* SUBNET CHEATSHEET */
+  .subnet-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .subnet-table th { text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
+  .subnet-table td { padding: 9px 12px; border-bottom: 1px solid rgba(42,47,66,0.5); font-family: var(--mono); font-size: 12px; }
+  .subnet-table tr:hover td { background: var(--surface2); }
+  .subnet-table td:first-child { color: var(--accent); }
+
+  /* VOCAB */
+  .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vocab-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }
+  .vocab-term { font-family: var(--mono); font-size: 12px; color: var(--teal); font-weight: 500; margin-bottom: 4px; }
+  .vocab-def { font-size: 12px; color: #a0a8c0; line-height: 1.5; }
+
+  /* QUIZ */
+  .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+  .quiz-q { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 14px; line-height: 1.6; }
+  .quiz-q-num { font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; margin-bottom: 6px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+  .quiz-opt {
+    font-size: 13px; text-align: left; padding: 9px 14px;
+    border-radius: 7px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); cursor: pointer; transition: all 0.12s;
+  }
+  .quiz-opt:hover { border-color: var(--accent); color: var(--accent); }
+  .quiz-opt.correct { background: rgba(34,201,122,0.12); border-color: rgba(34,201,122,0.4); color: #4dd898; }
+  .quiz-opt.wrong { background: rgba(232,69,69,0.12); border-color: rgba(232,69,69,0.4); color: #f07070; }
+  .quiz-opt.reveal { background: rgba(34,201,122,0.08); border-color: rgba(34,201,122,0.25); color: #4dd898; }
+  .quiz-exp { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: none; }
+  .quiz-exp.show { display: block; }
+  .quiz-domain-header { font-family: var(--display); font-size: 17px; font-weight: 600; margin: 28px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .quiz-score { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 20px; }
+  .score-num { font-family: var(--display); font-size: 36px; font-weight: 700; color: var(--accent); }
+  .score-label { font-size: 13px; color: var(--muted); }
+  .score-label strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+
+  /* GRID LAYOUTS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  /* DOMAIN OVERVIEW CARDS */
+  .domain-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; cursor: pointer; transition: all 0.15s;
+  }
+  .domain-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .domain-weight { font-family: var(--mono); font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+  .domain-name { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .domain-topics { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .progress-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 12px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; }
+
+  /* REAL WORLD SCENARIOS */
+  .scenario { background: var(--surface2); border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: 14px 16px; margin-bottom: 12px; }
+  .scenario-title { font-size: 13px; font-weight: 500; color: var(--teal); margin-bottom: 4px; }
+  .scenario-body { font-size: 13px; color: #a0a8c0; line-height: 1.6; }
+  .scenario.d42 { border-left-color: var(--green); }
+  .scenario.d42 .scenario-title { color: var(--green); }
+
+  /* CHEATSHEET TABLE */
+  .cheat-table { width: 100%; border-collapse: collapse; }
+  .cheat-table th { background: var(--surface2); padding: 8px 12px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; text-align: left; }
+  .cheat-table td { padding: 8px 12px; border-bottom: 1px solid rgba(42,47,66,0.5); font-size: 13px; }
+  .cheat-table td:first-child { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .cheat-table tr:hover td { background: rgba(79,142,247,0.04); }
+
+  /* WIFI TABLE */
+  .wifi-table { width: 100%; border-collapse: collapse; }
+  .wifi-table th { background: var(--surface2); padding: 8px 12px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; text-align: left; }
+  .wifi-table td { padding: 8px 12px; border-bottom: 1px solid rgba(42,47,66,0.5); font-size: 12px; font-family: var(--mono); }
+  .wifi-table td:first-child { color: var(--accent); font-weight: 600; }
+
+  /* TROUBLESHOOTING STEPS */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 14px; margin-bottom: 14px; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    width: 30px; height: 30px; border-radius: 50%; background: rgba(79,142,247,0.15);
+    color: var(--accent); font-family: var(--mono); font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .step-body { font-size: 13px; color: #b0b8d0; line-height: 1.6; padding-top: 4px; }
+  .step-body strong { color: var(--text); font-weight: 500; }
+
+  /* ATTACK GRID */
+  .attack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .attack-card { background: var(--surface2); border: 1px solid rgba(232,69,69,0.2); border-radius: 8px; padding: 12px 16px; }
+  .attack-name { font-size: 13px; font-weight: 500; color: #f07070; margin-bottom: 4px; }
+  .attack-body { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .attack-defense { font-size: 11px; color: #4dd898; margin-top: 5px; }
+
+  /* TOOLS GRID */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .tool-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }
+  .tool-name { font-family: var(--mono); font-size: 13px; color: var(--teal); font-weight: 500; margin-bottom: 4px; }
+  .tool-use { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .tool-cmd { font-family: var(--mono); font-size: 11px; color: var(--amber); display: block; margin-top: 5px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .hero { padding: 28px 24px; }
+    .page-section { padding: 24px 20px; }
+    .two-col, .three-col, .vocab-grid, .attack-grid { grid-template-columns: 1fr; }
+    .osi-row { grid-template-columns: 28px 130px 1fr; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* HOME OVERVIEW */
+  .overview-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 28px; }
+  .overview-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; cursor: pointer; transition: all 0.15s;
+  }
+  .overview-card:hover { border-color: var(--accent); }
+  .overview-code { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+  .overview-name { font-size: 12px; font-weight: 500; margin-bottom: 8px; line-height: 1.4; }
+  .overview-pct { font-family: var(--display); font-size: 20px; font-weight: 700; }
+
+  .tip-box { background: rgba(79,142,247,0.08); border: 1px solid rgba(79,142,247,0.2); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #a0b8d0; margin-bottom: 14px; }
+  .tip-box strong { color: var(--accent); }
+
+  .warning-box { background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.2); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #c8a860; margin-bottom: 14px; }
+  .warning-box strong { color: var(--amber); }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="badge">N10-009</div>
+    <h2>Network+ Hub</h2>
+    <p>5 domains · 90 questions · 90 min</p>
+  </div>
+
+  <div class="nav-section">Navigation</div>
+  <a class="nav-item active" onclick="showSection('home')"><div class="nav-dot"></div> Home <span class="nav-pct">Overview</span></a>
+
+  <div class="nav-section">Domain 1 · 23%</div>
+  <a class="nav-item" onclick="showSection('d1-concepts')"><div class="nav-dot"></div> Networking Concepts</a>
+  <a class="nav-item" onclick="showSection('d1-vocab')"><div class="nav-dot"></div> Vocabulary</a>
+  <a class="nav-item" onclick="showSection('d1-cheatsheet')"><div class="nav-dot"></div> Cheat Sheets</a>
+
+  <div class="nav-section">Domain 2 · 19%</div>
+  <a class="nav-item" onclick="showSection('d2-concepts')"><div class="nav-dot"></div> Network Implementation</a>
+  <a class="nav-item" onclick="showSection('d2-vocab')"><div class="nav-dot"></div> Vocabulary</a>
+
+  <div class="nav-section">Domain 3 · 17%</div>
+  <a class="nav-item" onclick="showSection('d3-concepts')"><div class="nav-dot"></div> Network Operations</a>
+  <a class="nav-item" onclick="showSection('d3-vocab')"><div class="nav-dot"></div> Vocabulary</a>
+
+  <div class="nav-section">Domain 4 · 20%</div>
+  <a class="nav-item" onclick="showSection('d4-concepts')"><div class="nav-dot"></div> Network Security</a>
+  <a class="nav-item" onclick="showSection('d4-vocab')"><div class="nav-dot"></div> Vocabulary</a>
+
+  <div class="nav-section">Domain 5 · 21%</div>
+  <a class="nav-item" onclick="showSection('d5-concepts')"><div class="nav-dot"></div> Troubleshooting</a>
+  <a class="nav-item" onclick="showSection('d5-vocab')"><div class="nav-dot"></div> Vocabulary</a>
+
+  <div class="nav-section">Practice</div>
+  <a class="nav-item" onclick="showSection('quiz')"><div class="nav-dot"></div> Quiz All Domains</a>
+
+  <div class="sidebar-bottom">
+    <div class="exam-info">
+      <p>Exam quick stats</p>
+      <div class="exam-stat"><span>Questions</span><span>90 max</span></div>
+      <div class="exam-stat"><span>Time</span><span>90 min</span></div>
+      <div class="exam-stat"><span>Pass score</span><span>720/900</span></div>
+      <div class="exam-stat"><span>Cost</span><span>$369</span></div>
+      <div class="exam-stat"><span>Version</span><span>N10-009</span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="hero">
+    <div class="hero-eyebrow">COMPTIA NETWORK+ · N10-009 · STUDY HUB</div>
+    <h1>Your path to <span>Network+</span><br>certification</h1>
+    <p>Learn concepts, watch curated videos, study cheat sheets, test yourself — all in one place. Built for the N10-009 exam with real-world Device42 &amp; Freshservice context throughout.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="val">5</div><div class="lbl">Domains</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="val">90</div><div class="lbl">Questions</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="val">720</div><div class="lbl">Pass score</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="val">25+</div><div class="lbl">Video lessons</div></div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <section class="page-section active" id="home">
+    <div class="section-header">
+      <div class="section-eyebrow">START HERE</div>
+      <h2>Domain overview</h2>
+      <p>Click any domain to jump into its content. Study in order or skip to what you need.</p>
+    </div>
+
+    <div class="overview-progress">
+      <div class="overview-card" onclick="showSection('d1-concepts')">
+        <div class="overview-code">D1 · 23%</div>
+        <div class="overview-name">Networking Concepts</div>
+        <div class="overview-pct" style="color:#4f8ef7">23%</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:23%;background:#4f8ef7"></div></div>
+      </div>
+      <div class="overview-card" onclick="showSection('d2-concepts')">
+        <div class="overview-code">D2 · 19%</div>
+        <div class="overview-name">Network Implementation</div>
+        <div class="overview-pct" style="color:#22c97a">19%</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:19%;background:#22c97a"></div></div>
+      </div>
+      <div class="overview-card" onclick="showSection('d3-concepts')">
+        <div class="overview-code">D3 · 17%</div>
+        <div class="overview-name">Network Operations</div>
+        <div class="overview-pct" style="color:#1fc8b4">17%</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:17%;background:#1fc8b4"></div></div>
+      </div>
+      <div class="overview-card" onclick="showSection('d4-concepts')">
+        <div class="overview-code">D4 · 20%</div>
+        <div class="overview-name">Network Security</div>
+        <div class="overview-pct" style="color:#7c5cbf">20%</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:20%;background:#7c5cbf"></div></div>
+      </div>
+      <div class="overview-card" onclick="showSection('d5-concepts')">
+        <div class="overview-code">D5 · 21%</div>
+        <div class="overview-name">Network Troubleshooting</div>
+        <div class="overview-pct" style="color:#f5a623">21%</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:21%;background:#f5a623"></div></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon green">🎯</div>
+          <div><div class="card-title">Your study goal</div><div class="card-sub">Why this matters beyond the exam</div></div>
+        </div>
+        <p>Passing the Network+ builds the technical fluency to hold your own in discovery conversations about Device42 — autodiscovery protocols, IP Address Management, network topology mapping, and CMDB population all require understanding what's happening at the network level.</p>
+        <p>When a prospect asks <em>"how does Device42 discover our network devices?"</em> — knowing SNMP, ping sweeps, WMI, and SSH at a conceptual level lets you answer with confidence, not just a slide.</p>
+        <span class="tag tag-green">🟢 Device42 angle</span>
+        <span class="tag tag-blue">📘 Freshservice CMDB</span>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">⚡</div>
+        <div class="card-header">
+          <div class="card-icon amber">⚡</div>
+          <div><div class="card-title">Recommended study order</div><div class="card-sub">Highest ROI sequence</div></div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-body"><strong>D1: Networking Concepts (23%)</strong> — OSI, ports, IP, DNS, DHCP. The foundation for everything.</div></div>
+          <div class="step"><div class="step-body"><strong>D5: Troubleshooting (21%)</strong> — Most practical domain. Tools, methodology, scenarios.</div></div>
+          <div class="step"><div class="step-body"><strong>D4: Security (20%)</strong> — Firewalls, VPNs, attacks. Critical for zero trust selling.</div></div>
+          <div class="step"><div class="step-body"><strong>D2: Implementation (19%)</strong> — VLANs, routing, Wi-Fi, cabling.</div></div>
+          <div class="step"><div class="step-body"><strong>D3: Operations (17%)</strong> — SNMP, documentation, HA. Lowest weight but key for Device42.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D1 CONCEPTS -->
+  <section class="page-section" id="d1-concepts">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 1 · 23% OF EXAM</div>
+      <h2>Networking Concepts</h2>
+      <p>The foundational layer. Everything else in the exam and in real-world networking builds on these concepts.</p>
+    </div>
+
+    <div class="tip-box"><strong>Learning objective:</strong> Understand the OSI model, IP addressing, DNS, DHCP, TCP/UDP, and common protocols and ports. Be able to identify which layer a protocol operates at and explain how packets move through a network.</div>
+
+    <!-- VIDEO LESSONS -->
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">▶</div><div><div class="card-title">Video lessons</div><div class="card-sub">Watch these before reading the concepts below</div></div></div>
+      <a class="video-link" href="https://www.youtube.com/watch?v=ThdO9beHhpA" target="_blank"><span class="video-badge vb-pc">PowerCert</span> IPv4 vs IPv6 Explained <span class="video-duration">~8 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=s_Ntt6eTn94" target="_blank"><span class="video-badge vb-pc">PowerCert</span> Subnet Mask Explained <span class="video-duration">~8 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=uwoD5YsGACg" target="_blank"><span class="video-badge vb-pc">PowerCert</span> TCP vs UDP <span class="video-duration">~6 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=e6-TaH5bkjo" target="_blank"><span class="video-badge vb-pc">PowerCert</span> DHCP Explained <span class="video-duration">~6 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=cn8Zxh9bPio" target="_blank"><span class="video-badge vb-pc">PowerCert</span> ARP Explained <span class="video-duration">~5 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=epMftV8_EEI" target="_blank"><span class="video-badge vb-hs">Hemant Sajwan</span> OSI Model — Full N10-009 Lesson <span class="video-duration">~25 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=Jc0nySo2wjY" target="_blank"><span class="video-badge vb-hs">Hemant Sajwan</span> Networking Overview — N10-009 Lesson 1 <span class="video-duration">~30 min</span></a>
+    </div>
+
+    <!-- OSI MODEL -->
+    <div class="card">
+      <div class="card-header"><div class="card-icon blue">🧩</div><div><div class="card-title">The OSI Model</div><div class="card-sub">7 layers — memorize with: Please Do Not Throw Sausage Pizza Away</div></div></div>
+      <div class="osi-grid">
+        <div class="osi-row l7"><span class="osi-num" style="color:#4f8ef7">7</span><span class="osi-name">Application</span><span class="osi-detail">HTTP, HTTPS, DNS, SMTP, FTP, SSH — what users interact with</span></div>
+        <div class="osi-row l6"><span class="osi-num" style="color:#4f8ef7">6</span><span class="osi-name">Presentation</span><span class="osi-detail">Encryption (TLS/SSL), compression, data translation</span></div>
+        <div class="osi-row l5"><span class="osi-num" style="color:#a882e8">5</span><span class="osi-name">Session</span><span class="osi-detail">Establishes, manages, terminates sessions (NetBIOS, RPC)</span></div>
+        <div class="osi-row l4"><span class="osi-num" style="color:#4dd8cc">4</span><span class="osi-name">Transport</span><span class="osi-detail">TCP (reliable) vs UDP (fast), ports, segmentation</span></div>
+        <div class="osi-row l3"><span class="osi-num" style="color:#4dd898">3</span><span class="osi-name">Network</span><span class="osi-detail">IP addressing, routing, ICMP, routers operate here</span></div>
+        <div class="osi-row l2"><span class="osi-num" style="color:#f7ba58">2</span><span class="osi-name">Data Link</span><span class="osi-detail">MAC addresses, switches, frames, ARP, 802.1Q VLANs</span></div>
+        <div class="osi-row l1"><span class="osi-num" style="color:#f07070">1</span><span class="osi-name">Physical</span><span class="osi-detail">Cables, signals, bits, hubs, repeaters, NICs</span></div>
+      </div>
+    </div>
+
+    <!-- KEY CONCEPTS -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header"><div class="card-icon teal">🔄</div><div><div class="card-title">TCP vs UDP</div><div class="card-sub">Transport layer (L4)</div></div></div>
+        <p><strong>TCP</strong> — Connection-oriented. Uses 3-way handshake: SYN → SYN-ACK → ACK. Guarantees delivery, retransmits lost packets. Used for HTTP, email, file transfer. Slower but reliable.</p>
+        <p><strong>UDP</strong> — Connectionless. No handshake. No guaranteed delivery. Faster due to low overhead. Used for DNS, VoIP, streaming, gaming.</p>
+        <div class="warning-box" style="margin-top:10px"><strong>Exam trap:</strong> DNS uses UDP 53 by default but switches to TCP for large responses and zone transfers.</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon green">📬</div><div><div class="card-title">DHCP — DORA process</div><div class="card-sub">Dynamic IP assignment — UDP 67/68</div></div></div>
+        <div class="steps">
+          <div class="step"><div class="step-body"><strong>Discover</strong> — Client broadcasts looking for DHCP server</div></div>
+          <div class="step"><div class="step-body"><strong>Offer</strong> — Server responds with available IP + config</div></div>
+          <div class="step"><div class="step-body"><strong>Request</strong> — Client accepts the offer</div></div>
+          <div class="step"><div class="step-body"><strong>Acknowledge</strong> — Server confirms the lease</div></div>
+        </div>
+        <p style="margin-top:8px;font-size:12px;color:var(--muted)">If DHCP fails → client gets APIPA address: 169.254.x.x</p>
+      </div>
+    </div>
+
+    <!-- REAL WORLD -->
+    <div class="card">
+      <div class="card-header"><div class="card-icon amber">🌍</div><div><div class="card-title">Real-world applications</div><div class="card-sub">Why this matters in practice</div></div></div>
+      <div class="scenario">
+        <div class="scenario-title">🏥 Hospital network incident</div>
+        <div class="scenario-body">A hospital's nurses can't access patient records. The IT team uses the OSI model to isolate the issue — Physical layer (cables OK), Data Link (switches OK), Network layer (ping succeeds to server IP) but Application layer fails. That narrows it to a web service or DNS issue, not cabling.</div>
+      </div>
+      <div class="scenario d42">
+        <div class="scenario-title">🔍 Device42 discovery context</div>
+        <div class="scenario-body">When Device42 runs a network scan, it uses ICMP (L3) for ping sweeps to find live IPs, SNMP (L7/UDP 161) to query device details, and reverse DNS (PTR records) to resolve hostnames. Understanding the OSI layer of each mechanism explains why each needs different firewall rules to work.</div>
+      </div>
+      <div class="scenario">
+        <div class="scenario-title">🏢 Office network design</div>
+        <div class="scenario-body">A company expanding to a new floor needs subnetting to keep departments isolated. Understanding CIDR notation and subnet masks lets an admin carve out 192.168.10.0/24 for HR and 192.168.20.0/24 for Engineering — so broadcast traffic doesn't flood across the company.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D1 VOCAB -->
+  <section class="page-section" id="d1-vocab">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 1 · VOCABULARY</div>
+      <h2>Key terms — Networking Concepts</h2>
+    </div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><div class="vocab-term">OSI Model</div><div class="vocab-def">7-layer framework for describing how data moves across a network, from physical bits to application interactions.</div></div>
+      <div class="vocab-item"><div class="vocab-term">TCP (Transmission Control Protocol)</div><div class="vocab-def">Connection-oriented L4 protocol with guaranteed delivery via handshake and retransmission.</div></div>
+      <div class="vocab-item"><div class="vocab-term">UDP (User Datagram Protocol)</div><div class="vocab-def">Connectionless L4 protocol — fast, no delivery guarantee. Used for DNS, VoIP, streaming.</div></div>
+      <div class="vocab-item"><div class="vocab-term">IP Address (IPv4)</div><div class="vocab-def">32-bit logical address in dotted-decimal notation (e.g. 192.168.1.10) used to identify hosts on a network.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Subnet Mask</div><div class="vocab-def">Defines which portion of an IP address is the network and which is the host. E.g. /24 = 255.255.255.0.</div></div>
+      <div class="vocab-item"><div class="vocab-term">CIDR Notation</div><div class="vocab-def">Classless Inter-Domain Routing. Expresses subnet mask as a prefix length (e.g. /24 = 256 addresses, 254 usable).</div></div>
+      <div class="vocab-item"><div class="vocab-term">DNS (Domain Name System)</div><div class="vocab-def">Translates domain names to IP addresses. UDP port 53 for queries, TCP 53 for large transfers.</div></div>
+      <div class="vocab-item"><div class="vocab-term">DHCP (Dynamic Host Configuration Protocol)</div><div class="vocab-def">Automatically assigns IP, subnet mask, gateway, and DNS to clients. Uses UDP 67/68. DORA process.</div></div>
+      <div class="vocab-item"><div class="vocab-term">ARP (Address Resolution Protocol)</div><div class="vocab-def">Maps a known IP address to a MAC address on a local network. Operates at L2/L3 boundary.</div></div>
+      <div class="vocab-item"><div class="vocab-term">APIPA</div><div class="vocab-def">Automatic Private IP Addressing. Self-assigned range 169.254.0.1–169.254.255.254 when DHCP fails.</div></div>
+      <div class="vocab-item"><div class="vocab-term">MAC Address</div><div class="vocab-def">48-bit hardware address burned into a NIC. Expressed in hex (e.g. 00:1A:2B:3C:4D:5E). L2 identifier.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Default Gateway</div><div class="vocab-def">The router IP address a host sends traffic to when the destination is on a different network.</div></div>
+      <div class="vocab-item"><div class="vocab-term">PTR Record</div><div class="vocab-def">DNS record for reverse lookup — maps an IP address back to a hostname. Used by Device42 to name discovered assets.</div></div>
+      <div class="vocab-item"><div class="vocab-term">NAT (Network Address Translation)</div><div class="vocab-def">Maps private internal IPs to a public IP for internet access. Allows many devices to share one public IP.</div></div>
+    </div>
+  </section>
+
+  <!-- D1 CHEATSHEET -->
+  <section class="page-section" id="d1-cheatsheet">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 1 · CHEAT SHEETS</div>
+      <h2>Quick reference — print &amp; study</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">Common ports — memorize these cold</div>
+      <div class="ports-grid">
+        <div class="port-card"><span class="port-num">21</span><div class="port-info"><div class="proto">FTP</div><div class="type">TCP · File transfer</div></div></div>
+        <div class="port-card"><span class="port-num">22</span><div class="port-info"><div class="proto">SSH</div><div class="type">TCP · Secure shell</div></div></div>
+        <div class="port-card"><span class="port-num">23</span><div class="port-info"><div class="proto">Telnet</div><div class="type">TCP · Unsecure remote</div></div></div>
+        <div class="port-card"><span class="port-num">25</span><div class="port-info"><div class="proto">SMTP</div><div class="type">TCP · Send email</div></div></div>
+        <div class="port-card"><span class="port-num">53</span><div class="port-info"><div class="proto">DNS</div><div class="type">UDP/TCP · Name resolution</div></div></div>
+        <div class="port-card"><span class="port-num">67/68</span><div class="port-info"><div class="proto">DHCP</div><div class="type">UDP · IP assignment</div></div></div>
+        <div class="port-card"><span class="port-num">80</span><div class="port-info"><div class="proto">HTTP</div><div class="type">TCP · Web (unsecure)</div></div></div>
+        <div class="port-card"><span class="port-num">110</span><div class="port-info"><div class="proto">POP3</div><div class="type">TCP · Receive email</div></div></div>
+        <div class="port-card"><span class="port-num">143</span><div class="port-info"><div class="proto">IMAP</div><div class="type">TCP · Email (synced)</div></div></div>
+        <div class="port-card"><span class="port-num">161/162</span><div class="port-info"><div class="proto">SNMP</div><div class="type">UDP · Device monitoring</div></div></div>
+        <div class="port-card"><span class="port-num">389</span><div class="port-info"><div class="proto">LDAP</div><div class="type">TCP · Directory services</div></div></div>
+        <div class="port-card"><span class="port-num">443</span><div class="port-info"><div class="proto">HTTPS</div><div class="type">TCP · Secure web</div></div></div>
+        <div class="port-card"><span class="port-num">636</span><div class="port-info"><div class="proto">LDAPS</div><div class="type">TCP · Secure directory</div></div></div>
+        <div class="port-card"><span class="port-num">3389</span><div class="port-info"><div class="proto">RDP</div><div class="type">TCP · Remote desktop</div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">Subnet cheat sheet — CIDR reference</div>
+      <table class="subnet-table">
+        <thead><tr><th>CIDR</th><th>Subnet Mask</th><th>Total IPs</th><th>Usable Hosts</th><th>Networks from /24</th></tr></thead>
+        <tbody>
+          <tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td><td>1</td></tr>
+          <tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td><td>2</td></tr>
+          <tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td><td>4</td></tr>
+          <tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td><td>8</td></tr>
+          <tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td><td>16</td></tr>
+          <tr><td>/29</td><td>255.255.255.248</td><td>8</td><td>6</td><td>32</td></tr>
+          <tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td><td>64</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">DNS record types</div>
+      <table class="cheat-table">
+        <thead><tr><th>Record</th><th>Purpose</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>Hostname → IPv4</td><td>server.corp.com → 10.0.1.5</td></tr>
+          <tr><td>AAAA</td><td>Hostname → IPv6</td><td>server.corp.com → ::1</td></tr>
+          <tr><td>CNAME</td><td>Alias → another hostname</td><td>www → server.corp.com</td></tr>
+          <tr><td>MX</td><td>Mail server for domain</td><td>corp.com → mail.corp.com</td></tr>
+          <tr><td>PTR</td><td>IP → Hostname (reverse)</td><td>10.0.1.5 → server.corp.com</td></tr>
+          <tr><td>NS</td><td>Authoritative name server</td><td>corp.com → ns1.corp.com</td></tr>
+          <tr><td>TXT</td><td>Text / SPF / verification</td><td>v=spf1 include:… -all</td></tr>
+          <tr><td>SOA</td><td>Zone authority info</td><td>Primary NS, serial, refresh</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- D2 CONCEPTS -->
+  <section class="page-section" id="d2-concepts">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 2 · 19% OF EXAM</div>
+      <h2>Network Implementation</h2>
+      <p>Switches, VLANs, routing, wireless, and cabling. The building blocks of physical and logical networks.</p>
+    </div>
+
+    <div class="tip-box"><strong>Learning objective:</strong> Configure and differentiate routing and switching technologies, implement VLANs, identify wireless standards, and select appropriate cabling for a given scenario.</div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">▶</div><div><div class="card-title">Video lessons</div><div class="card-sub">Curated from your preferred channels</div></div></div>
+      <a class="video-link" href="https://www.youtube.com/watch?v=1z0ULvg_pW8" target="_blank"><span class="video-badge vb-pc">PowerCert</span> Hub, Switch &amp; Router — What's the Difference? <span class="video-duration">~8 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=_NX99ad2FUA" target="_blank"><span class="video-badge vb-pc">PowerCert</span> Ethernet Cables Explained <span class="video-duration">~7 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=jC6MgIjHRuA" target="_blank"><span class="video-badge vb-pc">PowerCert</span> VLANs Explained <span class="video-duration">~6 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=OxiY4yf6GGg" target="_blank"><span class="video-badge vb-pc">PowerCert</span> Wireless Access Point vs Wi-Fi Router <span class="video-duration">~5 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/playlist?list=PLHSJ0vCAgLfhKVmdlXl95goF_sQuwnqXH" target="_blank"><span class="video-badge vb-hs">Hemant Sajwan</span> Network+ N10-009 Full Playlist <span class="video-duration">Full course</span></a>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header"><div class="card-icon green">🔀</div><div><div class="card-title">Switches &amp; VLANs</div><div class="card-sub">Layer 2 — MAC-based forwarding</div></div></div>
+        <p>A <strong>switch</strong> forwards frames using its MAC address table. It learns which device is on which port and forwards traffic only to the intended port — unlike a hub which floods all ports.</p>
+        <p>A <strong>VLAN</strong> (Virtual LAN) logically separates a switch into isolated broadcast domains. VLAN 10 traffic stays in VLAN 10 — it won't reach VLAN 20 without routing.</p>
+        <p><strong>Access port</strong> — belongs to one VLAN (for end devices). <strong>Trunk port</strong> — carries multiple VLANs with 802.1Q tags (for switch-to-switch or switch-to-router links).</p>
+        <div class="scenario d42" style="margin-top:10px">
+          <div class="scenario-title">🔍 Device42 angle</div>
+          <div class="scenario-body">Device42 discovers VLANs and maps which CIs belong to which network segment. This powers impact analysis — if VLAN 20 goes down, which services are affected?</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon blue">🛣️</div><div><div class="card-title">Routing protocols</div><div class="card-sub">Layer 3 — IP-based forwarding</div></div></div>
+        <table class="cheat-table" style="margin-top:0">
+          <thead><tr><th>Protocol</th><th>Type</th><th>Metric</th><th>Use case</th></tr></thead>
+          <tbody>
+            <tr><td>OSPF</td><td>Link-state</td><td>Cost (BW)</td><td>Enterprise LANs</td></tr>
+            <tr><td>BGP</td><td>Path-vector</td><td>AS path</td><td>Internet routing</td></tr>
+            <tr><td>EIGRP</td><td>Hybrid</td><td>Composite</td><td>Cisco networks</td></tr>
+            <tr><td>RIP</td><td>Distance-vector</td><td>Hop count</td><td>Legacy, max 15 hops</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon teal">📡</div><div><div class="card-title">Wi-Fi standards cheat sheet</div><div class="card-sub">802.11 standards — frequency, speed, generation</div></div></div>
+      <table class="wifi-table">
+        <thead><tr><th>Standard</th><th>Name</th><th>Frequency</th><th>Max Speed</th><th>Key feature</th></tr></thead>
+        <tbody>
+          <tr><td>802.11a</td><td>Wi-Fi 1</td><td>5 GHz</td><td>54 Mbps</td><td>First 5 GHz standard, legacy</td></tr>
+          <tr><td>802.11b</td><td>Wi-Fi 2</td><td>2.4 GHz</td><td>11 Mbps</td><td>Legacy, interference-prone</td></tr>
+          <tr><td>802.11g</td><td>Wi-Fi 3</td><td>2.4 GHz</td><td>54 Mbps</td><td>Backward-compat with 802.11b</td></tr>
+          <tr><td>802.11n</td><td>Wi-Fi 4</td><td>2.4 &amp; 5 GHz</td><td>600 Mbps</td><td>MIMO, dual-band</td></tr>
+          <tr><td>802.11ac</td><td>Wi-Fi 5</td><td>5 GHz</td><td>~3.5 Gbps</td><td>MU-MIMO, beamforming</td></tr>
+          <tr><td>802.11ax</td><td>Wi-Fi 6</td><td>2.4 &amp; 5 GHz</td><td>~9.6 Gbps</td><td>OFDMA, dense environments</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon amber">🔌</div><div><div class="card-title">Cabling quick reference</div><div class="card-sub">Know distance and speed limits cold</div></div></div>
+      <table class="cheat-table">
+        <thead><tr><th>Cable</th><th>Max Speed</th><th>Max Distance</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Cat5e</td><td>1 Gbps</td><td>100m</td><td>Common for basic installs</td></tr>
+          <tr><td>Cat6</td><td>10 Gbps (55m) / 1 Gbps (100m)</td><td>100m</td><td>Watch the 55m limit for 10G</td></tr>
+          <tr><td>Cat6a</td><td>10 Gbps</td><td>100m</td><td>Full 10G at 100m — use for new installs</td></tr>
+          <tr><td>Single-mode fiber</td><td>100+ Gbps</td><td>40+ km</td><td>Laser, campus/WAN, yellow jacket</td></tr>
+          <tr><td>Multi-mode fiber</td><td>10 Gbps</td><td>~550m</td><td>LED, within buildings, orange/aqua</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- D2 VOCAB -->
+  <section class="page-section" id="d2-vocab">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 2 · VOCABULARY</div>
+      <h2>Key terms — Network Implementation</h2>
+    </div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><div class="vocab-term">VLAN (Virtual LAN)</div><div class="vocab-def">Logical network segment on a switch. Isolates broadcast domains without physical separation.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Trunk Port</div><div class="vocab-def">Switch port that carries traffic for multiple VLANs using 802.1Q tags. Used between switches or to a router.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Access Port</div><div class="vocab-def">Switch port belonging to a single VLAN. Connects end devices like PCs and printers.</div></div>
+      <div class="vocab-item"><div class="vocab-term">802.1Q</div><div class="vocab-def">IEEE standard for VLAN tagging on Ethernet frames. Adds a 4-byte tag identifying the VLAN.</div></div>
+      <div class="vocab-item"><div class="vocab-term">STP (Spanning Tree Protocol)</div><div class="vocab-def">Prevents Layer 2 loops by blocking redundant switch paths. RSTP (802.1w) is the faster modern version.</div></div>
+      <div class="vocab-item"><div class="vocab-term">OSPF</div><div class="vocab-def">Open Shortest Path First. Link-state routing protocol using bandwidth (cost) as its metric. Used in enterprise networks.</div></div>
+      <div class="vocab-item"><div class="vocab-term">BGP</div><div class="vocab-def">Border Gateway Protocol. Path-vector protocol used for routing between autonomous systems on the internet.</div></div>
+      <div class="vocab-item"><div class="vocab-term">MU-MIMO</div><div class="vocab-def">Multi-User MIMO. Allows a wireless AP to communicate with multiple devices simultaneously. Introduced in 802.11ac (Wi-Fi 5).</div></div>
+      <div class="vocab-item"><div class="vocab-term">OFDMA</div><div class="vocab-def">Orthogonal Frequency Division Multiple Access. Wi-Fi 6 (802.11ax) technology that improves performance in dense environments.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Plenum Cable</div><div class="vocab-def">Fire-rated cable required in air-handling spaces (above drop ceilings, in air ducts). Produces less toxic smoke.</div></div>
+      <div class="vocab-item"><div class="vocab-term">SD-WAN</div><div class="vocab-def">Software-Defined WAN. Centralizes control of WAN connections, optimizes routing across MPLS, broadband, and LTE links.</div></div>
+      <div class="vocab-item"><div class="vocab-term">VxLAN</div><div class="vocab-def">Virtual Extensible LAN. Extends VLANs across Layer 3 boundaries in large-scale data centers. New to N10-009.</div></div>
+    </div>
+  </section>
+
+  <!-- D3 CONCEPTS -->
+  <section class="page-section" id="d3-concepts">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 3 · 17% OF EXAM</div>
+      <h2>Network Operations</h2>
+      <p>Documentation, monitoring, high availability, and IPAM. The day-to-day operational layer of networking.</p>
+    </div>
+
+    <div class="tip-box"><strong>Learning objective:</strong> Use appropriate statistics and sensors to monitor network performance, implement high availability, use appropriate documentation, and explain IP address management concepts.</div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">▶</div><div><div class="card-title">Video lessons</div></div></div>
+      <a class="video-link" href="https://www.youtube.com/watch?v=Ih6TdSk_DUM" target="_blank"><span class="video-badge vb-pc">PowerCert</span> SNMP Explained <span class="video-duration">~6 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=hExRDVZHhig" target="_blank"><span class="video-badge vb-pc">PowerCert</span> STP (Spanning Tree Protocol) Explained <span class="video-duration">~7 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/playlist?list=PLHSJ0vCAgLfhKVmdlXl95goF_sQuwnqXH" target="_blank"><span class="video-badge vb-hs">Hemant Sajwan</span> Network+ N10-009 Full Playlist — Domain 3 sections <span class="video-duration">Full course</span></a>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header"><div class="card-icon teal">📊</div><div><div class="card-title">SNMP — network monitoring</div><div class="card-sub">Simple Network Management Protocol — UDP 161/162</div></div></div>
+        <p>SNMP monitors and manages network devices. <strong>Manager</strong> queries devices. <strong>Agent</strong> software runs on the device. <strong>MIB</strong> (Management Information Base) defines what can be monitored.</p>
+        <p>Two modes: <strong>Polling</strong> (manager asks agent on UDP 161) and <strong>Traps</strong> (agent pushes alerts to manager on UDP 162).</p>
+        <p>Versions: v1 and v2c use plaintext community strings (insecure). <strong>SNMPv3</strong> adds authentication (SHA/MD5) and encryption (AES) — always use v3 in modern environments.</p>
+        <div class="scenario d42" style="margin-top:10px">
+          <div class="scenario-title">🔍 Device42 discovery context</div>
+          <div class="scenario-body">Device42 uses SNMP to autodiscover switches, routers, and firewalls. When scoping a Device42 deployment, always ask: "Are SNMP agents enabled on your network devices, and what version/community strings are in use?"</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon green">🔁</div><div><div class="card-title">High availability concepts</div><div class="card-sub">Keep networks running when things fail</div></div></div>
+        <table class="cheat-table" style="margin-bottom:10px">
+          <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>MTBF</td><td>Mean Time Between Failures — how long between outages</td></tr>
+            <tr><td>MTTR</td><td>Mean Time to Repair — how long to fix after failure</td></tr>
+            <tr><td>99.9%</td><td>~8.7 hours downtime/year ("three nines")</td></tr>
+            <tr><td>99.99%</td><td>~52 minutes/year ("four nines")</td></tr>
+            <tr><td>LACP/802.3ad</td><td>Link aggregation — bundles multiple NICs as one</td></tr>
+            <tr><td>HSRP/VRRP</td><td>Virtual gateway redundancy — if router A fails, router B takes over</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon blue">🗺️</div><div><div class="card-title">Network documentation types</div><div class="card-sub">Know what each diagram shows</div></div></div>
+      <div class="two-col" style="margin-top:0">
+        <div>
+          <p><strong>Physical diagram</strong> — shows actual hardware locations, cable runs, rack positions, and data center floor plans. Answers "where is it physically?"</p>
+          <p style="margin-top:8px"><strong>Logical diagram</strong> — shows IP addressing, subnets, VLANs, and traffic flows. Answers "how does traffic flow?"</p>
+        </div>
+        <div>
+          <p><strong>Rack diagram</strong> — documents which devices occupy which rack units (U). Used for data center capacity planning.</p>
+          <p style="margin-top:8px"><strong>Wiring diagram</strong> — maps patch panel ports to switch ports to wall jacks. Critical for cable tracing.</p>
+        </div>
+      </div>
+      <div class="scenario d42" style="margin-top:12px">
+        <div class="scenario-title">🔍 Device42 selling point</div>
+        <div class="scenario-body">Device42 auto-generates and maintains these diagrams from live discovery data — no more stale Visio files. When a device moves, the diagram updates. This is a core value prop in the "your documentation is always out of date" discovery conversation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D3 VOCAB -->
+  <section class="page-section" id="d3-vocab">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 3 · VOCABULARY</div>
+      <h2>Key terms — Network Operations</h2>
+    </div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><div class="vocab-term">SNMP</div><div class="vocab-def">Simple Network Management Protocol. Monitors/manages network devices via polling (UDP 161) and traps (UDP 162).</div></div>
+      <div class="vocab-item"><div class="vocab-term">MIB (Management Information Base)</div><div class="vocab-def">Database that defines what metrics an SNMP agent can report — CPU, memory, interface status, etc.</div></div>
+      <div class="vocab-item"><div class="vocab-term">MTBF</div><div class="vocab-def">Mean Time Between Failures. Average time a system operates before failing. Higher = more reliable.</div></div>
+      <div class="vocab-item"><div class="vocab-term">MTTR</div><div class="vocab-def">Mean Time to Repair. Average time to restore a system after failure. Lower = faster recovery.</div></div>
+      <div class="vocab-item"><div class="vocab-term">SLA (Service Level Agreement)</div><div class="vocab-def">Contract defining uptime commitments. 99.9% = ~8.7 hours downtime/year. 99.99% = ~52 min/year.</div></div>
+      <div class="vocab-item"><div class="vocab-term">NTP (Network Time Protocol)</div><div class="vocab-def">Synchronizes clocks across network devices. UDP port 123. Critical for log correlation and Kerberos authentication.</div></div>
+      <div class="vocab-item"><div class="vocab-term">IPAM</div><div class="vocab-def">IP Address Management. Tracks used/available IPs per subnet, integrates with DHCP and DNS. Core Device42 module.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Syslog</div><div class="vocab-def">Standard for sending log messages to a central server. UDP 514. Used for network device logging and alerting.</div></div>
+      <div class="vocab-item"><div class="vocab-term">NetFlow</div><div class="vocab-def">Cisco protocol (IPFIX is the standard version) that exports IP flow data for traffic analysis and anomaly detection.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Link Aggregation (LACP)</div><div class="vocab-def">Combines multiple physical links into one logical link for increased bandwidth and redundancy. IEEE 802.3ad.</div></div>
+    </div>
+  </section>
+
+  <!-- D4 CONCEPTS -->
+  <section class="page-section" id="d4-concepts">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 4 · 20% OF EXAM</div>
+      <h2>Network Security</h2>
+      <p>Firewalls, VPNs, common attacks, and zero trust. Securing networks is no longer optional — it's foundational.</p>
+    </div>
+
+    <div class="tip-box"><strong>Learning objective:</strong> Explain common security concepts, implement security hardening techniques, summarize common attack types and their mitigations, and compare security frameworks including zero trust.</div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">▶</div><div><div class="card-title">Video lessons</div></div></div>
+      <a class="video-link" href="https://www.youtube.com/watch?v=kDEX1HXybrU" target="_blank"><span class="video-badge vb-pc">PowerCert</span> Firewall Explained <span class="video-duration">~6 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=R-JUOpCgTZc" target="_blank"><span class="video-badge vb-pc">PowerCert</span> VPN Explained <span class="video-duration">~7 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=aEMgIHT3E4s" target="_blank"><span class="video-badge vb-pc">PowerCert</span> HTTPS vs HTTP vs SSL/TLS <span class="video-duration">~9 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=FTUV0t6JaDA" target="_blank"><span class="video-badge vb-pc">PowerCert</span> NAT Explained <span class="video-duration">~7 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/playlist?list=PLHSJ0vCAgLfhKVmdlXl95goF_sQuwnqXH" target="_blank"><span class="video-badge vb-hs">Hemant Sajwan</span> Network+ N10-009 Full Playlist — Domain 4 sections <span class="video-duration">Full course</span></a>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">⚠️</div><div><div class="card-title">Common network attacks &amp; mitigations</div><div class="card-sub">Know the attack AND the defense</div></div></div>
+      <div class="attack-grid">
+        <div class="attack-card">
+          <div class="attack-name">ARP Poisoning</div>
+          <div class="attack-body">Attacker sends fake ARP replies to map their MAC to a legitimate IP (e.g. the gateway), intercepting traffic.</div>
+          <div class="attack-defense">🛡️ Defense: Dynamic ARP Inspection (DAI)</div>
+        </div>
+        <div class="attack-card">
+          <div class="attack-name">Rogue DHCP Server</div>
+          <div class="attack-body">Unauthorized DHCP server hands out attacker-controlled gateway/DNS — classic MitM setup.</div>
+          <div class="attack-defense">🛡️ Defense: DHCP Snooping on switches</div>
+        </div>
+        <div class="attack-card">
+          <div class="attack-name">VLAN Hopping</div>
+          <div class="attack-body">Attacker exploits misconfigured trunk ports to access VLANs they shouldn't reach.</div>
+          <div class="attack-defense">🛡️ Defense: Disable DTP, set native VLAN to unused ID</div>
+        </div>
+        <div class="attack-card">
+          <div class="attack-name">DDoS</div>
+          <div class="attack-body">Distributed Denial of Service — floods a target from many sources to exhaust bandwidth or resources.</div>
+          <div class="attack-defense">🛡️ Defense: Rate limiting, upstream scrubbing, CDN</div>
+        </div>
+        <div class="attack-card">
+          <div class="attack-name">DNS Spoofing</div>
+          <div class="attack-body">Returns fake DNS responses to redirect users to malicious sites. Poisons the DNS cache.</div>
+          <div class="attack-defense">🛡️ Defense: DNSSEC, encrypted DNS (DoH/DoT)</div>
+        </div>
+        <div class="attack-card">
+          <div class="attack-name">MAC Flooding</div>
+          <div class="attack-body">Floods a switch's MAC table causing it to broadcast all traffic, exposing data to eavesdropping.</div>
+          <div class="attack-defense">🛡️ Defense: Port security — limit MACs per port</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon purple">🔒</div><div><div class="card-title">Zero trust architecture</div><div class="card-sub">New to N10-009 — expect questions on this</div></div></div>
+      <p>Zero trust replaces the "castle and moat" model where everything inside the perimeter was trusted. The three principles:</p>
+      <div class="three-col" style="margin-top:12px">
+        <div class="card" style="margin-bottom:0;text-align:center;padding:16px">
+          <div style="font-size:24px;margin-bottom:8px">🔍</div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:4px">Verify explicitly</div>
+          <div style="font-size:12px;color:var(--muted)">Always authenticate and authorize using all available data — identity, location, device health</div>
+        </div>
+        <div class="card" style="margin-bottom:0;text-align:center;padding:16px">
+          <div style="font-size:24px;margin-bottom:8px">🎯</div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:4px">Least privilege</div>
+          <div style="font-size:12px;color:var(--muted)">Limit user access to only what they need. Use Just-In-Time and just-enough-access</div>
+        </div>
+        <div class="card" style="margin-bottom:0;text-align:center;padding:16px">
+          <div style="font-size:24px;margin-bottom:8px">🛡️</div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:4px">Assume breach</div>
+          <div style="font-size:12px;color:var(--muted)">Design as if the network is already compromised. Segment, monitor, and minimize blast radius</div>
+        </div>
+      </div>
+      <div class="scenario d42" style="margin-top:12px">
+        <div class="scenario-title">🔍 Zero trust + Device42 selling angle</div>
+        <div class="scenario-body">Zero trust requires knowing exactly what devices exist on the network — you can't enforce least-privilege access to unknown assets. Device42's real-time discovery ensures your zero trust policy covers every CI, including shadow IT and unmanaged devices that weren't in the CMDB.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D4 VOCAB -->
+  <section class="page-section" id="d4-vocab">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 4 · VOCABULARY</div>
+      <h2>Key terms — Network Security</h2>
+    </div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><div class="vocab-term">Stateful Firewall</div><div class="vocab-def">Tracks connection state. Knows whether a packet belongs to an established session — smarter than packet filtering.</div></div>
+      <div class="vocab-item"><div class="vocab-term">NGFW (Next-Gen Firewall)</div><div class="vocab-def">Adds application awareness, deep packet inspection, and integrated IDS/IPS to traditional stateful firewall capabilities.</div></div>
+      <div class="vocab-item"><div class="vocab-term">ACL (Access Control List)</div><div class="vocab-def">Ordered list of permit/deny rules. Processed top-down; first match wins. Implicit deny-all at the end.</div></div>
+      <div class="vocab-item"><div class="vocab-term">IPsec</div><div class="vocab-def">Suite of L3 protocols for encrypting IP traffic. Two modes: Transport (encrypts payload) and Tunnel (encrypts full packet). Used for site-to-site VPN.</div></div>
+      <div class="vocab-item"><div class="vocab-term">SSL/TLS VPN</div><div class="vocab-def">VPN using SSL/TLS over port 443. Easier to deploy through firewalls than IPsec. Used for remote access.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Zero Trust</div><div class="vocab-def">Security model: never trust, always verify. No implicit trust based on network location. Three principles: verify explicitly, least privilege, assume breach.</div></div>
+      <div class="vocab-item"><div class="vocab-term">MFA (Multi-Factor Authentication)</div><div class="vocab-def">Requires two or more authentication factors: something you know, have, or are. Core zero trust control.</div></div>
+      <div class="vocab-item"><div class="vocab-term">DHCP Snooping</div><div class="vocab-def">Switch feature that filters DHCP messages, preventing rogue DHCP servers from responding on untrusted ports.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Dynamic ARP Inspection (DAI)</div><div class="vocab-def">Switch security feature that validates ARP packets against a DHCP snooping binding table — prevents ARP poisoning.</div></div>
+      <div class="vocab-item"><div class="vocab-term">WPA3</div><div class="vocab-def">Current Wi-Fi security standard. Uses SAE (Simultaneous Authentication of Equals) instead of PSK. Replaces WPA2/WPA/WEP.</div></div>
+      <div class="vocab-item"><div class="vocab-term">DMZ (Demilitarized Zone)</div><div class="vocab-def">Network segment between the internet and internal network, hosting public-facing servers (web, email, DNS).</div></div>
+      <div class="vocab-item"><div class="vocab-term">Port Security</div><div class="vocab-def">Switch feature limiting the number of MAC addresses allowed per port. Prevents MAC flooding attacks.</div></div>
+    </div>
+  </section>
+
+  <!-- D5 CONCEPTS -->
+  <section class="page-section" id="d5-concepts">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 5 · 21% OF EXAM</div>
+      <h2>Network Troubleshooting</h2>
+      <p>The most practical domain. The 7-step methodology, CLI tools, and common scenarios — this is where the exam gets hands-on.</p>
+    </div>
+
+    <div class="tip-box"><strong>Learning objective:</strong> Explain the network troubleshooting methodology, use appropriate tools to diagnose connectivity issues, and troubleshoot common cabling, physical, and software problems.</div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">▶</div><div><div class="card-title">Video lessons</div></div></div>
+      <a class="video-link" href="https://www.youtube.com/watch?v=IIicPE38O-s" target="_blank"><span class="video-badge vb-pc">PowerCert</span> Ping Command Explained <span class="video-duration">~5 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=up3bcBLZS74" target="_blank"><span class="video-badge vb-pc">PowerCert</span> Traceroute Explained <span class="video-duration">~6 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=8UZFpCQeXnM" target="_blank"><span class="video-badge vb-pc">PowerCert</span> Netstat Explained <span class="video-duration">~5 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=ZKhorleA5aA" target="_blank"><span class="video-badge vb-pc">PowerCert</span> IPconfig Explained <span class="video-duration">~8 min</span></a>
+      <a class="video-link" href="https://www.youtube.com/playlist?list=PLHSJ0vCAgLfhKVmdlXl95goF_sQuwnqXH" target="_blank"><span class="video-badge vb-hs">Hemant Sajwan</span> Network+ N10-009 Full Playlist — Domain 5 sections <span class="video-duration">Full course</span></a>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon amber">🔧</div><div><div class="card-title">CompTIA 7-step troubleshooting methodology</div><div class="card-sub">This sequence is tested directly — know the order cold</div></div></div>
+      <div class="steps">
+        <div class="step"><div class="step-body"><strong>Identify the problem</strong> — Gather info, question users, duplicate the issue, check for recent changes</div></div>
+        <div class="step"><div class="step-body"><strong>Establish a theory of probable cause</strong> — Hypothesize; consider multiple causes; question the obvious first</div></div>
+        <div class="step"><div class="step-body"><strong>Test the theory</strong> — If confirmed, proceed to plan. If not, establish a new theory or escalate</div></div>
+        <div class="step"><div class="step-body"><strong>Establish a plan of action</strong> — Identify steps to resolve; consider effects on other systems</div></div>
+        <div class="step"><div class="step-body"><strong>Implement the solution</strong> — Execute the plan; escalate if needed</div></div>
+        <div class="step"><div class="step-body"><strong>Verify full functionality</strong> — Confirm the problem is resolved; implement preventive measures</div></div>
+        <div class="step"><div class="step-body"><strong>Document findings and outcomes</strong> — Record what was done, what worked, and what to watch for. ALWAYS LAST.</div></div>
+      </div>
+      <div class="warning-box" style="margin-top:12px"><strong>Exam trap:</strong> Documentation is ALWAYS step 7 — the last step, never during troubleshooting. "Identify the problem" is always first.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon teal">💻</div><div><div class="card-title">Troubleshooting tools reference</div><div class="card-sub">Know each tool's purpose and when to use it</div></div></div>
+      <div class="tools-grid">
+        <div class="tool-card"><div class="tool-name">ping</div><div class="tool-use">Tests ICMP reachability to a host. Basic connectivity check.</div><span class="tool-cmd">ping 8.8.8.8</span></div>
+        <div class="tool-card"><div class="tool-name">traceroute / tracert</div><div class="tool-use">Shows hop-by-hop path to destination. Identifies where traffic stops.</div><span class="tool-cmd">tracert google.com</span></div>
+        <div class="tool-card"><div class="tool-name">ipconfig / ifconfig</div><div class="tool-use">Shows IP, subnet mask, gateway on local host. First tool to run.</div><span class="tool-cmd">ipconfig /all</span></div>
+        <div class="tool-card"><div class="tool-name">nslookup / dig</div><div class="tool-use">Queries DNS servers. Diagnoses name resolution failures.</div><span class="tool-cmd">nslookup corp.com</span></div>
+        <div class="tool-card"><div class="tool-name">netstat</div><div class="tool-use">Shows active connections and listening ports on local machine.</div><span class="tool-cmd">netstat -an</span></div>
+        <div class="tool-card"><div class="tool-name">arp -a</div><div class="tool-use">Shows ARP cache — IP-to-MAC mappings on the local host.</div><span class="tool-cmd">arp -a</span></div>
+        <div class="tool-card"><div class="tool-name">nmap</div><div class="tool-use">Network scanner — discovers hosts and open ports on a subnet.</div><span class="tool-cmd">nmap 192.168.1.0/24</span></div>
+        <div class="tool-card"><div class="tool-name">Wireshark</div><div class="tool-use">Full packet capture and deep protocol analysis. Most powerful tool.</div><span class="tool-cmd">GUI-based capture</span></div>
+        <div class="tool-card"><div class="tool-name">TDR</div><div class="tool-use">Time Domain Reflectometer — locates the exact distance to a cable break.</div><span class="tool-cmd">Hardware device</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">🩺</div><div><div class="card-title">Common scenarios &amp; quick diagnoses</div><div class="card-sub">Pattern-match these in performance-based questions</div></div></div>
+      <table class="cheat-table">
+        <thead><tr><th>Symptom</th><th>Likely cause</th><th>First check</th></tr></thead>
+        <tbody>
+          <tr><td>IP = 169.254.x.x</td><td>DHCP server unreachable</td><td>DHCP server status, port connectivity</td></tr>
+          <tr><td>Can ping IP, not name</td><td>DNS resolution failure</td><td>nslookup / DNS server config</td></tr>
+          <tr><td>Can reach local hosts, not internet</td><td>Default gateway missing/wrong</td><td>ipconfig — check gateway</td></tr>
+          <tr><td>traceroute stops at hop N</td><td>Routing failure or firewall drop at that hop</td><td>Check routing table / firewall rules at hop N</td></tr>
+          <tr><td>Slow on wired, fine on wireless</td><td>Duplex mismatch on switch port</td><td>Check NIC and switch port duplex settings</td></tr>
+          <tr><td>Intermittent drops, large packets fail</td><td>MTU mismatch</td><td>Test with different packet sizes (ping -l)</td></tr>
+          <tr><td>New device, no connectivity at all</td><td>Wrong VLAN on access port</td><td>Check switch port VLAN assignment</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- D5 VOCAB -->
+  <section class="page-section" id="d5-vocab">
+    <div class="section-header">
+      <div class="section-eyebrow">DOMAIN 5 · VOCABULARY</div>
+      <h2>Key terms — Network Troubleshooting</h2>
+    </div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><div class="vocab-term">ICMP</div><div class="vocab-def">Internet Control Message Protocol. Used by ping and traceroute to test reachability and report errors. L3 protocol.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Attenuation</div><div class="vocab-def">Signal weakening over distance. Copper cables: max 100m for Cat standards. Fix: use a repeater or shorter cable run.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Crosstalk (NEXT)</div><div class="vocab-def">Near-End Crosstalk — interference between adjacent wire pairs in a cable, usually from improper termination (split pairs).</div></div>
+      <div class="vocab-item"><div class="vocab-term">EMI/RFI</div><div class="vocab-def">Electromagnetic/Radio Frequency Interference. From motors, fluorescent lights, or other RF sources near cables. Use STP or fiber to mitigate.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Duplex Mismatch</div><div class="vocab-def">One end set to full-duplex, the other to half-duplex. Causes collisions and poor performance without full packet loss.</div></div>
+      <div class="vocab-item"><div class="vocab-term">MTU (Maximum Transmission Unit)</div><div class="vocab-def">Largest packet size a network can forward. Standard Ethernet MTU = 1500 bytes. Mismatch causes large packets to be dropped.</div></div>
+      <div class="vocab-item"><div class="vocab-term">TDR (Time Domain Reflectometer)</div><div class="vocab-def">Tool that sends a signal down a cable and measures reflection time to locate breaks or impedance changes at precise distances.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Split Pair</div><div class="vocab-def">Wiring error where pairs are mixed across different pairs. Causes near-end crosstalk. Detected by a cable tester.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Packet Loss</div><div class="vocab-def">Percentage of transmitted packets that don't reach their destination. Causes retransmissions, latency, and poor performance.</div></div>
+      <div class="vocab-item"><div class="vocab-term">Jitter</div><div class="vocab-def">Variation in packet arrival delay. Degrades real-time traffic (VoIP, video). Fixed with QoS prioritization.</div></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="page-section" id="quiz">
+    <div class="section-header">
+      <div class="section-eyebrow">PRACTICE EXAM</div>
+      <h2>Quiz — all 5 domains</h2>
+      <p>25 questions across all domains. Click an answer to see the explanation. Track your score at the top.</p>
+    </div>
+
+    <div class="quiz-score">
+      <div class="score-num" id="scoreDisplay">—</div>
+      <div><div class="score-label"><strong id="scoreLine">Answer questions to see your score</strong><span id="scoreDetail"></span></div></div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </section>
+
+</main>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(id)) n.classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+
+const QUESTIONS = [
+  { domain: 'D1: Networking Concepts', q: 'A packet needs to be routed between two networks. Which OSI layer handles this?', opts: ['Data Link (L2)', 'Network (L3)', 'Transport (L4)', 'Session (L5)'], ans: 1, exp: 'The Network layer (L3) handles logical addressing and routing between networks using IP. Routers operate at L3.' },
+  { domain: 'D1: Networking Concepts', q: 'Which protocol would you choose for a real-time VoIP call where low latency matters more than guaranteed delivery?', opts: ['TCP', 'UDP', 'FTP', 'SMTP'], ans: 1, exp: 'UDP is connectionless and prioritizes speed over reliability — ideal for real-time audio/video. A retransmitted VoIP packet would arrive too late to be useful.' },
+  { domain: 'D1: Networking Concepts', q: 'Device42 discovery is returning IP addresses with no hostnames for network devices. Which DNS record type is most likely missing?', opts: ['A record', 'MX record', 'PTR record', 'CNAME record'], ans: 2, exp: 'PTR records map IP addresses back to hostnames (reverse lookup). Without them, Device42 finds the IP but cannot resolve the device name.' },
+  { domain: 'D1: Networking Concepts', q: 'What port does SNMP use to receive trap notifications from managed devices?', opts: ['UDP 161', 'UDP 162', 'TCP 161', 'TCP 162'], ans: 1, exp: 'SNMP uses UDP 161 for polling (manager queries devices) and UDP 162 for traps (devices push alerts to the manager).' },
+  { domain: 'D1: Networking Concepts', q: 'A workstation shows IP address 169.254.10.5. What does this indicate?', opts: ['It has a manually assigned static IP', 'DHCP assigned this from its scope', 'The client could not reach a DHCP server (APIPA)', 'IPv6 is disabled on this machine'], ans: 2, exp: '169.254.x.x is an APIPA (Automatic Private IP Addressing) address — self-assigned when a DHCP server is unreachable. This indicates a DHCP failure.' },
+  { domain: 'D1: Networking Concepts', q: 'Which subnet mask corresponds to /25 in CIDR notation?', opts: ['255.255.255.0', '255.255.255.128', '255.255.255.192', '255.255.254.0'], ans: 1, exp: '/25 means 25 network bits. The last octet = 10000000 binary = 128. So the mask is 255.255.255.128, giving 128 total addresses (126 usable hosts).' },
+  { domain: 'D2: Network Implementation', q: 'A port carries traffic for VLANs 10, 20, and 30 simultaneously using 802.1Q tagging. What type of port is this?', opts: ['Access port', 'Trunk port', 'Native port', 'Mirror port'], ans: 1, exp: 'A trunk port carries traffic for multiple VLANs simultaneously using 802.1Q tagging. An access port belongs to only one VLAN.' },
+  { domain: 'D2: Network Implementation', q: 'Which routing protocol uses bandwidth-derived cost as its metric to determine the best path?', opts: ['RIP', 'BGP', 'OSPF', 'EIGRP'], ans: 2, exp: 'OSPF (Open Shortest Path First) uses cost — derived from interface bandwidth — to calculate the best route. Higher bandwidth links have lower cost.' },
+  { domain: 'D2: Network Implementation', q: 'You need to support 10 Gbps over a full 100-meter horizontal run. Which cable type meets this requirement?', opts: ['Cat5e', 'Cat6', 'Cat6a', 'RG-6 coaxial'], ans: 2, exp: 'Cat6 supports 10 Gbps only up to 55 meters. Cat6a supports 10 Gbps at the full 100-meter standard distance. Cat5e is limited to 1 Gbps.' },
+  { domain: 'D2: Network Implementation', q: 'Which Wi-Fi standard introduced OFDMA and is marketed as Wi-Fi 6?', opts: ['802.11ac', '802.11n', '802.11ax', '802.11a'], ans: 2, exp: '802.11ax (Wi-Fi 6) introduced OFDMA (Orthogonal Frequency Division Multiple Access), which improves performance in dense environments like offices.' },
+  { domain: 'D2: Network Implementation', q: 'A switch needs to be replaced but the team wants to prevent broadcast loops on the redundant paths. Which protocol should be verified?', opts: ['STP (Spanning Tree Protocol)', 'OSPF', 'NAT', 'DHCP'], ans: 0, exp: 'STP prevents Layer 2 broadcast storms by blocking redundant switch paths. If the primary path fails, STP activates the blocked port. RSTP is the faster modern version.' },
+  { domain: 'D3: Network Operations', q: 'A network admin wants to monitor CPU utilization and interface status on all routers from a central console. Which protocol enables this?', opts: ['FTP', 'SNMP', 'SMTP', 'Telnet'], ans: 1, exp: 'SNMP (Simple Network Management Protocol) is the standard for monitoring and managing network devices. The manager polls agents on UDP 161.' },
+  { domain: 'D3: Network Operations', q: 'Which SNMP version provides both authentication and encryption for secure device monitoring?', opts: ['SNMPv1', 'SNMPv2c', 'SNMPv3', 'SNMPv4 (does not exist)'], ans: 2, exp: 'SNMPv3 adds user-based security with authentication (MD5/SHA) and encryption (DES/AES). v1 and v2c only use plaintext community strings — insecure.' },
+  { domain: 'D3: Network Operations', q: "A company's SLA guarantees 99.9% uptime. Approximately how many hours of downtime per year does this allow?", opts: ['About 1 hour', 'About 8.7 hours', 'About 52 minutes', 'About 24 hours'], ans: 1, exp: '99.9% uptime = 0.1% downtime. 0.001 × 8,760 hours = ~8.76 hours. 99.99% (four nines) = ~52 minutes. Know both for the exam.' },
+  { domain: 'D3: Network Operations', q: 'An IT team is asking "which physical switch port is our server plugged into?" Which document would answer this fastest?', opts: ['Logical network diagram', 'Wiring / patch panel diagram', 'Rack elevation diagram', 'Physical floor plan'], ans: 1, exp: 'A wiring or patch panel diagram maps patch panel ports to switch ports to wall jacks — the fastest way to trace a physical cable from server NIC to switch port.' },
+  { domain: 'D4: Network Security', q: 'A firewall ACL has no explicit allow-all at the end. What happens to traffic that matches no rule?', opts: ['It is forwarded by default', 'It is logged but allowed', 'It is dropped (implicit deny)', 'It is sent to a DMZ'], ans: 2, exp: 'ACLs have an implicit deny-all at the end. Any traffic not matching an explicit permit rule is automatically dropped. This is fundamental ACL behavior.' },
+  { domain: 'D4: Network Security', q: 'An attacker sends forged ARP replies to associate their MAC address with the default gateway IP. What attack is this?', opts: ['DNS spoofing', 'VLAN hopping', 'ARP poisoning', 'Rogue DHCP'], ans: 2, exp: 'ARP poisoning (ARP spoofing) associates the attacker\'s MAC with a legitimate IP, causing victim traffic to flow through the attacker — a classic Man-in-the-Middle setup.' },
+  { domain: 'D4: Network Security', q: 'Which VPN protocol operates over TCP port 443, making it easy to traverse most firewalls?', opts: ['IPsec tunnel mode', 'L2TP', 'SSL/TLS VPN', 'GRE'], ans: 2, exp: 'SSL/TLS VPNs operate over HTTPS port 443, which is nearly always open on firewalls. This makes them simple to deploy for remote access without special firewall rules.' },
+  { domain: 'D4: Network Security', q: 'Which security principle best describes zero trust architecture?', opts: ['Trust everything inside the firewall perimeter', 'Verify external users only; internal users are trusted', 'Never trust, always verify — no implicit trust based on network location', 'Allow by default and log exceptions for review'], ans: 2, exp: 'Zero trust rejects the idea of a trusted internal network. Every user and device must be authenticated and authorized regardless of location — inside or outside the perimeter.' },
+  { domain: 'D4: Network Security', q: 'Which switch security feature prevents rogue DHCP servers from responding to client requests?', opts: ['Port security', 'DHCP snooping', 'Dynamic ARP Inspection', '802.1X'], ans: 1, exp: 'DHCP snooping marks ports as trusted or untrusted. Only DHCP offers from trusted ports (your real server) are forwarded — rogue DHCP responses from untrusted ports are dropped.' },
+  { domain: 'D5: Network Troubleshooting', q: 'According to CompTIA\'s methodology, which step comes immediately after identifying the problem?', opts: ['Implement the solution', 'Document findings', 'Establish a theory of probable cause', 'Test the theory'], ans: 2, exp: 'Step 1 = Identify. Step 2 = Establish theory. Step 3 = Test theory. Documentation is always the final step (step 7). The order is tested directly.' },
+  { domain: 'D5: Network Troubleshooting', q: 'A user can ping a server by IP address but cannot reach it by hostname. What is the most likely cause?', opts: ['The server is offline', 'A DNS resolution failure', 'The default gateway is wrong', 'A firewall is blocking ICMP'], ans: 1, exp: 'If ping-by-IP works, the network path is fine. Only name resolution is failing — a DNS issue. Use nslookup or dig to confirm and diagnose.' },
+  { domain: 'D5: Network Troubleshooting', q: 'Which tool locates the exact distance to a break in a network cable?', opts: ['Cable tester', 'Tone generator and probe', 'TDR (Time Domain Reflectometer)', 'Multimeter'], ans: 2, exp: 'A TDR sends a signal down a cable and measures reflection time from the break. This pinpoints exactly how far from the end the fault is. A cable tester only confirms pass/fail.' },
+  { domain: 'D5: Network Troubleshooting', q: 'A technician runs traceroute to a destination and notices responses stop after hop 5 of 10. What does this indicate?', opts: ['A DNS error at hop 5', 'A routing failure, downed link, or firewall blocking at or after hop 5', 'The local NIC is misconfigured', 'The wrong default gateway is set'], ans: 1, exp: 'Traceroute maps the hop-by-hop path. If responses stop, it indicates a routing failure, a downed link, or a firewall dropping ICMP at or beyond that hop.' },
+  { domain: 'D5: Network Troubleshooting', q: 'A new server was just connected but has no network access at all. What should the technician check first on the switch?', opts: ['DNS configuration on the server', 'VLAN assignment on the switch access port', 'Default gateway on the server', 'DHCP scope exhaustion'], ans: 1, exp: 'If a brand-new device plugged into a switch has zero connectivity, the most common cause is the switch port being assigned to the wrong VLAN — or no VLAN at all.' }
+];
+
+let answered = new Array(QUESTIONS.length).fill(false);
+let correct = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quizContainer');
+  let currentDomain = '';
+  QUESTIONS.forEach((q, i) => {
+    if (q.domain !== currentDomain) {
+      currentDomain = q.domain;
+      const dh = document.createElement('div');
+      dh.className = 'quiz-domain-header';
+      dh.textContent = currentDomain;
+      container.appendChild(dh);
+    }
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `
+      <span class="quiz-q-num">Question ${i+1} of ${QUESTIONS.length}</span>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-opts" id="opts-${i}">
+        ${q.opts.map((o, j) => `<button class="quiz-opt" onclick="answerQ(${i}, ${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-exp" id="exp-${i}">${q.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function answerQ(qi, chosen) {
+  if (answered[qi]) return;
+  answered[qi] = true;
+  const q = QUESTIONS[qi];
+  const opts = document.querySelectorAll(`#opts-${qi} .quiz-opt`);
+  opts.forEach((o, i) => {
+    o.disabled = true;
+    if (i === q.ans) o.classList.add('correct');
+    else if (i === chosen && chosen !== q.ans) o.classList.add('wrong');
+    else if (i === q.ans && chosen !== q.ans) o.classList.add('reveal');
+  });
+  if (chosen === q.ans) correct++;
+  document.getElementById(`exp-${qi}`).classList.add('show');
+  updateScore();
+}
+
+function updateScore() {
+  const total = answered.filter(Boolean).length;
+  if (total === 0) return;
+  const pct = Math.round((correct / total) * 100);
+  document.getElementById('scoreDisplay').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = `${correct} correct out of ${total} answered`;
+  document.getElementById('scoreDetail').textContent = ` · ${QUESTIONS.length - total} remaining`;
+  const scoreEl = document.getElementById('scoreDisplay');
+  scoreEl.style.color = pct >= 80 ? '#22c97a' : pct >= 60 ? '#f5a623' : '#e84545';
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
